@@ -1,0 +1,35 @@
+spring:
+  datasource:
+    url: jdbc:postgresql://postgres:5432/hkma
+    username: hkma_user
+    password: secret
+
+  cloud:
+    stream:
+      bindings:
+        input:
+          destination: hkma.trade.queue
+          group: hkma-submission-group
+
+watchdog:
+  enabled: true
+  fixed-delay-ms: 30000
+  initial-delay-ms: 15000
+  binding-names:
+    - input
+  active-site-check:
+    enabled: true
+    sql: "select pg_is_in_recovery()"
+    active-when-result-is: false
+  recovery:
+    enabled: true
+    max-attempts-per-cycle: 1
+    cooldown-ms: 60000
+  logging:
+    log-running-binding: false
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,bindings,watchdog

@@ -1,0 +1,22 @@
+{
+  "properties": [
+    {
+      "name": "watchdog.enabled",
+      "type": "java.lang.Boolean",
+      "description": "Whether the Solace binding watchdog is enabled.",
+      "defaultValue": false
+    },
+    {
+      "name": "watchdog.fixed-delay-ms",
+      "type": "java.lang.Long",
+      "description": "Delay between watchdog runs in milliseconds.",
+      "defaultValue": 30000
+    },
+    {
+      "name": "watchdog.initial-delay-ms",
+      "type": "java.lang.Long",
+      "description": "Initial delay before the first watchdog run in milliseconds.",
+      "defaultValue": 15000
+    }
+  ]
+}
